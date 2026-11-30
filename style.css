@@ -219,11 +219,75 @@ body {
 }
 .upload input { display: none; }
 
-.paste-wrap label {
+.paste-label {
   display: block;
   font-weight: 600;
-  margin-bottom: 6px;
+  margin: 0 0 6px;
   color: var(--ink);
+}
+.paste-box {
+  border: 1.5px dashed #A8C7F0;
+  border-radius: var(--radius);
+  background: #fff;
+  min-height: 148px;
+  padding: 22px 16px;
+  text-align: center;
+  cursor: text;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  transition: border-color 0.15s, background 0.15s, box-shadow 0.15s;
+}
+.paste-box:hover, .paste-box:focus, .paste-box.is-focus {
+  outline: none;
+  border-color: var(--primary);
+  background: var(--primary-soft);
+  box-shadow: 0 0 0 3px rgba(24, 119, 242, 0.16);
+}
+.paste-hint {
+  margin: 0;
+  font-weight: 700;
+  color: var(--primary-deep);
+}
+.paste-sub, .paste-status {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.paste-status { color: var(--ok); font-weight: 600; }
+.sr-only-paste {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.list-summary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: #F7F8FA;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+.list-count {
+  margin: 0;
+  font-weight: 700;
+  color: var(--ink);
+}
+.list-privacy {
+  margin: 2px 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
 }
 textarea, input[type="text"], input[type="number"] {
   width: 100%;

@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261130b">
+  <link rel="stylesheet" href="style.css?v=20261130c">
 </head>
 <body>
   <div class="sample-banner" id="sampleBanner" role="status">目前為範例名單</div>
@@ -53,7 +53,7 @@
         <h2 id="s1-title"><span class="badge">1</span>匯入名單</h2>
         <p class="meta" id="listMeta">尚未載入名單</p>
       </div>
-      <p class="help">支援貼上文字，或上傳 CSV、Excel（.xlsx）。欄位請用「姓名、電話」。電話在畫面上會顯示成 0912-***-678。</p>
+      <p class="help">支援貼上文字，或上傳 CSV、Excel（.xlsx）。欄位請用「姓名、電話」。畫面只顯示隱藏個資後的內容：姓名如 王○明，電話如 0912-***-678。原始名單不會留在畫面上。</p>
 
       <div class="import-grid">
         <label class="upload">
@@ -62,10 +62,14 @@
           <span>點擊或將檔案拖放到此處</span>
         </label>
         <div class="paste-wrap">
-          <label for="pasteInput">貼上名單</label>
-          <textarea id="pasteInput" rows="6" placeholder="每行一筆，例如：&#10;範例－王小美,0912-000-001&#10;範例－林志偉 0918000002"></textarea>
+          <p class="paste-label" id="pasteLabel">貼上名單</p>
+          <div class="paste-box" id="pasteBox" tabindex="0" role="textbox" aria-labelledby="pasteLabel" aria-describedby="pasteHint">
+            <p class="paste-hint" id="pasteHint">在此貼上名單（Ctrl+V 或右鍵貼上）</p>
+            <p class="paste-sub">原始姓名與電話不會顯示在畫面上，匯入後只保留隱藏個資的預覽。</p>
+            <p class="paste-status" id="pasteStatus" hidden></p>
+          </div>
+          <textarea id="pasteInput" class="sr-only-paste" tabindex="-1" aria-hidden="true" autocomplete="off"></textarea>
           <div class="row-actions">
-            <button type="button" class="btn btn-primary" id="btnParsePaste">匯入貼上內容</button>
             <button type="button" class="btn btn-ghost" id="btnLoadSample">載入範例名單</button>
             <button type="button" class="btn btn-ghost" id="btnClearList">清空名單</button>
           </div>
@@ -80,7 +84,14 @@
         <p class="filter-note" id="dupNote"></p>
       </div>
 
-      <div class="table-wrap" id="tableWrap">
+      <div class="list-summary" id="listSummary">
+        <div>
+          <p class="list-count" id="listCount">尚未載入名單</p>
+          <p class="list-privacy">預設只顯示人數。展開後也只會看到隱藏個資的姓名與電話。</p>
+        </div>
+        <button type="button" class="btn btn-ghost" id="btnToggleList" hidden>展開名單</button>
+      </div>
+      <div class="table-wrap" id="tableWrap" hidden>
         <table class="list-table" id="listTable">
           <thead>
             <tr>
@@ -91,8 +102,8 @@
           </thead>
           <tbody id="listBody"></tbody>
         </table>
-        <p class="empty" id="listEmpty">還沒有名單。請上傳、貼上，或先用範例資料預覽流程。</p>
       </div>
+      <p class="empty" id="listEmpty">還沒有名單。請上傳、貼上，或先用範例資料預覽流程。</p>
     </section>
 
     <section class="card" id="step2" aria-labelledby="s2-title">
@@ -137,7 +148,7 @@
           <p class="result-kicker" id="resultEvent"></p>
           <h3>得獎名單</h3>
           <p class="result-time" id="resultTime"></p>
-          <p class="result-fair">本結果以瀏覽器加密亂數公開抽出，電話已隱藏中間碼以保護隱私。</p>
+          <p class="result-fair">本結果以瀏覽器加密亂數公開抽出，姓名與電話皆已隱藏個資，方便截圖公告。</p>
         </div>
         <div id="resultGroups"></div>
         <div class="row-actions">
@@ -145,7 +156,7 @@
           <button type="button" class="btn btn-ghost" id="btnCopy">複製得獎名單</button>
           <button type="button" class="btn btn-ghost" id="btnPrint">列印／存成 PDF</button>
         </div>
-        <p class="help">複製內容適合公告（電話已隱藏中間碼）。下載的 CSV 含完整電話，請妥善保管、不要公開張貼。</p>
+        <p class="help">複製內容適合公告（姓名與電話皆已隱藏個資）。下載 CSV 會先請你確認：檔案含完整個人資料，請妥善保管、不要公開張貼。</p>
         <p class="copy-status" id="copyStatus" role="status"></p>
       </div>
     </section>
@@ -169,6 +180,6 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-  <script src="app.js"></script>
+  <script src="app.js?v=20261130c"></script>
 </body>
 </html>

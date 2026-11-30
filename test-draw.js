@@ -7,6 +7,14 @@ assert.strictEqual(core.maskPhone("+886912345678"), "0912-***-678");
 assert.strictEqual(core.maskPhone("886918000202"), "0918-***-202");
 assert.ok(core.isTwMobile(core.normalizePhone("0912-000-001")));
 
+assert.strictEqual(core.maskName("王小明"), "王○明");
+assert.strictEqual(core.maskName("王明"), "王○");
+assert.strictEqual(core.maskName("王"), "○");
+assert.strictEqual(core.maskName("歐陽娜娜"), "歐○娜");
+assert.strictEqual(core.maskName("範例－陳佳蓉"), "範○蓉");
+assert.strictEqual(core.maskName("Kevin"), "K***");
+assert.strictEqual(core.maskName("Mary Jane"), "M***");
+
 const parsed = core.parseText("範例－王小美,0912-000-001\n範例－林志偉 0918000002\n姓名,電話\n");
 assert.strictEqual(parsed[0].name, "範例－王小美");
 assert.strictEqual(core.normalizePhone(parsed[0].phone), "0912000001");
@@ -36,8 +44,13 @@ const ts = core.formatTaipei(new Date("2026-11-30T15:59:00.000Z"));
 assert.strictEqual(ts, "2026/11/30 23:59:00（台灣時間）");
 
 const copy = core.resultsToCopyText("測試活動", ts, result.groups);
-assert.ok(copy.includes("0912-***-"));
-assert.ok(!copy.includes("0912000101") || copy.includes("***"));
+assert.ok(copy.includes("0912-***-") || copy.includes("-***-"));
+assert.ok(!copy.includes("0912000101"));
+core.SAMPLE_PEOPLE.forEach((person) => {
+  assert.ok(!copy.includes(person.name), "copy leaked name " + person.name);
+  assert.ok(!copy.includes(person.phone), "copy leaked phone " + person.phone);
+});
+assert.ok(copy.includes("○") || copy.includes("***"));
 
 const csv = core.resultsToCsv("測試活動", ts, result.groups);
 assert.ok(csv.includes("頭獎"));

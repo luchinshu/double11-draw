@@ -73,6 +73,36 @@
     return compact ? "***" : "";
   }
 
+  function isCjkChar(ch) {
+    return /[\u3400-\u9FFF]/.test(ch);
+  }
+
+  function maskName(raw) {
+    var s = String(raw == null ? "" : raw).trim();
+    if (!s) return "";
+    var chars = Array.from(s);
+    var nameChars = [];
+    var cjk = 0;
+    var latin = 0;
+    for (var i = 0; i < chars.length; i++) {
+      var ch = chars[i];
+      if (isCjkChar(ch)) {
+        nameChars.push(ch);
+        cjk += 1;
+      } else if (/[A-Za-z0-9]/.test(ch)) {
+        nameChars.push(ch);
+        if (/[A-Za-z]/.test(ch)) latin += 1;
+      }
+    }
+    if (!nameChars.length) return "○";
+    if (cjk >= latin && cjk > 0) {
+      if (nameChars.length === 1) return "○";
+      if (nameChars.length === 2) return nameChars[0] + "○";
+      return nameChars[0] + "○" + nameChars[nameChars.length - 1];
+    }
+    return nameChars[0] + "***";
+  }
+
   function secureRandomInt(maxExclusive) {
     if (maxExclusive <= 0) throw new Error("maxExclusive must be > 0");
     if (maxExclusive === 1) return 0;
@@ -276,11 +306,11 @@
     groups.forEach(function (g) {
       lines.push("【" + g.prizeName + "】共 " + g.winners.length + " 名");
       g.winners.forEach(function (w) {
-        lines.push(w.place + ". " + w.name + "　" + maskPhone(w.phone));
+        lines.push(w.place + ". " + maskName(w.name) + "　" + maskPhone(w.phone));
       });
       lines.push("");
     });
-    lines.push("電話已隱藏中間碼。本結果以瀏覽器加密亂數公開抽出。");
+    lines.push("姓名與電話皆已隱藏個資。本結果以瀏覽器加密亂數公開抽出。");
     return lines.join("\n");
   }
 
@@ -294,6 +324,7 @@
     var state = {
       people: [],
       isSample: true,
+      listExpanded: false,
       prizes: DEFAULT_PRIZES.map(function (p) { return { name: p.name, count: p.count }; }),
       result: null,
       drawing: false
@@ -316,36 +347,52 @@
       var body = el("listBody");
       var table = el("listTable");
       var empty = el("listEmpty");
+      var wrap = el("tableWrap");
+      var toggle = el("btnToggleList");
       var shown = eligiblePeople();
       var deduped = dedupeByPhone(state.people);
-      body.innerHTML = "";
-      shown.forEach(function (person, i) {
-        var tr = doc.createElement("tr");
-        var sampleTag = state.isSample || String(person.name).indexOf("範例") === 0
-          ? '<span class="tag">範例</span>'
-          : "";
-        tr.innerHTML =
-          '<td class="col-idx">' + (i + 1) + "</td>" +
-          "<td>" + escapeHtml(person.name) + sampleTag + "</td>" +
-          '<td class="phone">' + escapeHtml(maskPhone(person.phone)) + "</td>";
-        body.appendChild(tr);
-      });
-      table.setAttribute("data-empty", shown.length ? "false" : "true");
-      empty.hidden = shown.length > 0;
-      var meta = "共 " + state.people.length + " 筆";
+      var meta = "尚未載入名單";
+      if (state.people.length) {
+        meta = "共 " + state.people.length + " 筆";
+        if (el("excludeDuplicates").checked && deduped.removed) {
+          meta += "，排除重複後 " + shown.length + " 人可抽";
+        } else {
+          meta += "，" + shown.length + " 人可抽";
+        }
+      }
       if (el("excludeDuplicates").checked && deduped.removed) {
-        meta += "，排除重複後 " + deduped.people.length + " 人可抽";
         el("dupNote").textContent = "已排除 " + deduped.removed + " 筆重複電話。";
       } else {
         el("dupNote").textContent = deduped.removed
           ? "名單中有 " + deduped.removed + " 筆重複電話，可勾選排除。"
           : "";
-        if (!el("excludeDuplicates").checked) meta += "可抽";
-        else meta += "，" + shown.length + " 人可抽";
       }
-      el("listMeta").textContent = state.people.length ? meta : "尚未載入名單";
+      el("listMeta").textContent = meta;
+      el("listCount").textContent = meta;
       var banner = el("sampleBanner");
       if (banner) banner.hidden = !state.isSample;
+      empty.hidden = shown.length > 0;
+      toggle.hidden = shown.length === 0;
+      toggle.textContent = state.listExpanded ? "收合名單" : "展開名單（已隱藏個資）";
+      body.innerHTML = "";
+      if (shown.length && state.listExpanded) {
+        wrap.hidden = false;
+        table.setAttribute("data-empty", "false");
+        shown.forEach(function (person, i) {
+          var tr = doc.createElement("tr");
+          var sampleTag = state.isSample || String(person.name).indexOf("範例") === 0
+            ? '<span class="tag">範例</span>'
+            : "";
+          tr.innerHTML =
+            '<td class="col-idx">' + (i + 1) + "</td>" +
+            "<td>" + escapeHtml(maskName(person.name)) + sampleTag + "</td>" +
+            '<td class="phone">' + escapeHtml(maskPhone(person.phone)) + "</td>";
+          body.appendChild(tr);
+        });
+      } else {
+        wrap.hidden = true;
+        table.setAttribute("data-empty", "true");
+      }
       updatePrizeMeta();
       if (!state.result) setSteps(state.people.length ? 2 : 1);
     }
@@ -400,9 +447,38 @@
     function setPeople(people, isSample) {
       state.people = people.slice();
       state.isSample = !!isSample;
+      state.listExpanded = false;
       state.result = null;
       hideResults();
       renderList();
+    }
+
+    function clearPasteSurface() {
+      var input = el("pasteInput");
+      if (input) input.value = "";
+    }
+
+    function ingestPastedText(text) {
+      clearPasteSurface();
+      var people = parseText(text);
+      var status = el("pasteStatus");
+      if (!people.length) {
+        if (status) {
+          status.hidden = false;
+          status.textContent = "貼上內容裡找不到可用的姓名或電話。";
+          status.style.color = "var(--danger)";
+        }
+        warn("貼上內容裡找不到可用的姓名或電話。");
+        return;
+      }
+      warn("");
+      if (status) {
+        status.hidden = false;
+        status.textContent = "已匯入 " + people.length + " 筆，原始內容已從畫面清除。";
+        status.style.color = "";
+      }
+      var isSample = people.every(function (p) { return String(p.name).indexOf("範例") === 0; });
+      setPeople(people, isSample);
     }
 
     function hideResults() {
@@ -435,7 +511,7 @@
           li.style.animationDelay = (gi * 0.12 + wi * 0.05) + "s";
           li.innerHTML =
             '<span class="place">' + w.place + "</span>" +
-            '<div><div class="name">' + escapeHtml(w.name) + '</div><div class="sub">得獎者</div></div>' +
+            '<div><div class="name">' + escapeHtml(maskName(w.name)) + '</div><div class="sub">得獎者</div></div>' +
             '<div class="phone">' + escapeHtml(maskPhone(w.phone)) + "</div>";
           ul.appendChild(li);
         });
@@ -459,28 +535,61 @@
     }
 
     function loadSample() {
+      clearPasteSurface();
+      var status = el("pasteStatus");
+      if (status) {
+        status.hidden = false;
+        status.textContent = "已載入範例名單 " + SAMPLE_PEOPLE.length + " 筆，畫面只顯示隱藏個資的預覽。";
+        status.style.color = "";
+      }
       setPeople(SAMPLE_PEOPLE.map(function (p) { return { name: p.name, phone: p.phone }; }), true);
-      el("pasteInput").value = SAMPLE_PEOPLE.map(function (p) { return p.name + "," + p.phone; }).join("\n");
     }
 
     el("btnLoadSample").addEventListener("click", loadSample);
     el("btnClearList").addEventListener("click", function () {
-      el("pasteInput").value = "";
+      clearPasteSurface();
       el("fileInput").value = "";
+      var status = el("pasteStatus");
+      if (status) {
+        status.hidden = true;
+        status.textContent = "";
+      }
       setPeople([], false);
     });
-    el("btnParsePaste").addEventListener("click", function () {
-      var people = parseText(el("pasteInput").value);
-      if (!people.length) {
-        warn("貼上內容裡找不到可用的姓名或電話。");
-        return;
-      }
-      warn("");
-      setPeople(people, people.every(function (p) { return String(p.name).indexOf("範例") === 0; }));
+    el("btnToggleList").addEventListener("click", function () {
+      state.listExpanded = !state.listExpanded;
+      renderList();
     });
     el("excludeDuplicates").addEventListener("change", function () {
       renderList();
     });
+
+    function handlePasteEvent(ev) {
+      var clip = ev.clipboardData || window.clipboardData;
+      var text = clip ? clip.getData("text") || clip.getData("text/plain") : "";
+      ev.preventDefault();
+      ev.stopPropagation();
+      ingestPastedText(text);
+    }
+
+    var pasteBox = el("pasteBox");
+    if (pasteBox) {
+      pasteBox.addEventListener("paste", handlePasteEvent);
+      pasteBox.addEventListener("focus", function () { pasteBox.classList.add("is-focus"); });
+      pasteBox.addEventListener("blur", function () { pasteBox.classList.remove("is-focus"); });
+      pasteBox.addEventListener("keydown", function (ev) {
+        if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "v") return;
+      });
+    }
+    var pasteInput = el("pasteInput");
+    if (pasteInput) {
+      pasteInput.addEventListener("paste", handlePasteEvent);
+      pasteInput.addEventListener("input", function () {
+        var value = pasteInput.value;
+        pasteInput.value = "";
+        if (value && value.trim()) ingestPastedText(value);
+      });
+    }
 
     function ingestFile(file) {
       if (!file) return;
@@ -545,7 +654,7 @@
         var start = Date.now();
         var timer = setInterval(function () {
           var person = pool[secureRandomInt(pool.length)];
-          el("slotName").textContent = person.name;
+          el("slotName").textContent = maskName(person.name);
           el("slotPhone").textContent = maskPhone(person.phone);
           if (Date.now() - start >= duration) {
             clearInterval(timer);
@@ -566,7 +675,7 @@
         el("overlaySub").textContent = "請稍候，加密亂數抽出中";
         await runSlot(pool, i === 0 ? 1700 : 900);
         var first = group.winners[0];
-        el("slotName").textContent = group.winners.length === 1 ? first.name : "抽出 " + group.winners.length + " 名";
+        el("slotName").textContent = group.winners.length === 1 ? maskName(first.name) : "抽出 " + group.winners.length + " 名";
         el("slotPhone").textContent = group.winners.length === 1 ? maskPhone(first.phone) : group.prizeName;
         el("overlaySub").textContent = "已完成「" + group.prizeName + "」";
         await sleep(700);
@@ -619,6 +728,8 @@
 
     el("btnExportCsv").addEventListener("click", function () {
       if (!state.result) return;
+      var ok = window.confirm("下載的 CSV 含完整姓名與電話等個人資料，請妥善保管，不要公開張貼或轉寄給無關的人。確定要下載嗎？");
+      if (!ok) return;
       var csv = resultsToCsv(state.result.eventName, state.result.drawnAt, state.result.result.groups);
       var blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
       var a = doc.createElement("a");
@@ -632,7 +743,7 @@
       if (!state.result) return;
       var text = resultsToCopyText(state.result.eventName, state.result.drawnAt, state.result.result.groups);
       function done(ok) {
-        el("copyStatus").textContent = ok ? "已複製得獎名單（電話為隱藏中間碼，適合公告）。" : "複製失敗，請改用下載 CSV。";
+        el("copyStatus").textContent = ok ? "已複製得獎名單（姓名與電話皆已隱藏個資，適合公告）。" : "複製失敗，請改用下載 CSV。";
       }
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(function () { done(true); }).catch(function () { done(false); });
@@ -655,6 +766,7 @@
     normalizePhone: normalizePhone,
     isTwMobile: isTwMobile,
     maskPhone: maskPhone,
+    maskName: maskName,
     secureRandomInt: secureRandomInt,
     shuffle: shuffle,
     formatTaipei: formatTaipei,
