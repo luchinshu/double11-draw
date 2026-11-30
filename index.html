@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>盧琴樹 LUCHINSHU｜雙11 公開抽獎</title>
+  <meta name="description" content="盧琴樹雙11公開抽獎：匯入名單、設定獎項與名額，以瀏覽器加密亂數公開抽出得獎者。名單僅在本機處理，不會上傳。">
+  <meta name="theme-color" content="#5C2331">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235C2331'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='16' fill='%23C6A15B' font-family='serif'%3E盧%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="sample-banner" id="sampleBanner" role="status">目前為範例名單</div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="monogram" aria-hidden="true">盧</span>
+        <div class="brand-text">
+          <p class="brand-name">盧琴樹 <span>LUCHINSHU</span></p>
+          <h1>雙11 公開抽獎</h1>
+        </div>
+      </div>
+      <p class="top-note">現場開獎與公告用・名單只在這台裝置處理，不會送到伺服器</p>
+    </div>
+  </header>
+
+  <ol class="steps" aria-label="抽獎步驟">
+    <li class="step is-active" data-step="1">
+      <span class="step-num">1</span>
+      <span class="step-label">匯入名單</span>
+    </li>
+    <li class="step" data-step="2">
+      <span class="step-num">2</span>
+      <span class="step-label">設定獎項與名額</span>
+    </li>
+    <li class="step" data-step="3">
+      <span class="step-num">3</span>
+      <span class="step-label">開始抽獎</span>
+    </li>
+    <li class="step" data-step="4">
+      <span class="step-num">4</span>
+      <span class="step-label">公布結果</span>
+    </li>
+  </ol>
+
+  <main class="page">
+    <section class="card" id="step1" aria-labelledby="s1-title">
+      <div class="card-head">
+        <h2 id="s1-title"><span class="badge">1</span>匯入名單</h2>
+        <p class="meta" id="listMeta">尚未載入名單</p>
+      </div>
+      <p class="help">支援貼上文字，或上傳 CSV、Excel（.xlsx）。欄位請用「姓名、電話」。電話在畫面上會顯示成 0912-***-678。</p>
+
+      <div class="import-grid">
+        <label class="upload">
+          <input type="file" id="fileInput" accept=".csv,.xlsx,.xls,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+          <strong>上傳 CSV / Excel</strong>
+          <span>點擊或將檔案拖放到此處</span>
+        </label>
+        <div class="paste-wrap">
+          <label for="pasteInput">貼上名單</label>
+          <textarea id="pasteInput" rows="6" placeholder="每行一筆，例如：&#10;範例－王小美,0912-000-001&#10;範例－林志偉 0918000002"></textarea>
+          <div class="row-actions">
+            <button type="button" class="btn btn-primary" id="btnParsePaste">匯入貼上內容</button>
+            <button type="button" class="btn btn-ghost" id="btnLoadSample">載入範例名單</button>
+            <button type="button" class="btn btn-ghost" id="btnClearList">清空名單</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="filters">
+        <label class="check">
+          <input type="checkbox" id="excludeDuplicates" checked>
+          <span>排除重複名單（同一支電話只保留一筆）</span>
+        </label>
+        <p class="filter-note" id="dupNote"></p>
+      </div>
+
+      <div class="table-wrap" id="tableWrap">
+        <table class="list-table" id="listTable">
+          <thead>
+            <tr>
+              <th class="col-idx">#</th>
+              <th>姓名</th>
+              <th>電話</th>
+            </tr>
+          </thead>
+          <tbody id="listBody"></tbody>
+        </table>
+        <p class="empty" id="listEmpty">還沒有名單。請上傳、貼上，或先用範例資料預覽流程。</p>
+      </div>
+    </section>
+
+    <section class="card" id="step2" aria-labelledby="s2-title">
+      <div class="card-head">
+        <h2 id="s2-title"><span class="badge">2</span>設定獎項與名額</h2>
+      </div>
+      <div class="field">
+        <label for="eventName">活動名稱</label>
+        <input type="text" id="eventName" value="盧琴樹雙11抽獎" maxlength="80" autocomplete="off">
+      </div>
+      <div class="prizes" id="prizeList"></div>
+      <div class="row-actions">
+        <button type="button" class="btn btn-ghost" id="btnAddPrize">新增獎項</button>
+        <p class="meta" id="prizeMeta"></p>
+      </div>
+    </section>
+
+    <section class="card" id="step3" aria-labelledby="s3-title">
+      <div class="card-head">
+        <h2 id="s3-title"><span class="badge">3</span>開始抽獎</h2>
+      </div>
+      <ul class="fair-notes">
+        <li>使用瀏覽器內建的 <code>crypto.getRandomValues</code> 產生不可預測亂數，再以不偏的方式抽出得獎者。</li>
+        <li>同一人同一輪只會中獎一次；已抽出的人不會再進入後續獎項。</li>
+        <li>開獎過程與結果都在這台裝置完成，適合現場投影或截圖公告。</li>
+      </ul>
+      <div class="draw-actions">
+        <button type="button" class="btn btn-draw" id="btnDraw">開始抽獎</button>
+        <button type="button" class="btn btn-ghost" id="btnRedraw" hidden>重新抽獎</button>
+      </div>
+      <p class="warn" id="drawWarn" hidden></p>
+    </section>
+
+    <section class="card" id="step4" aria-labelledby="s4-title">
+      <div class="card-head">
+        <h2 id="s4-title"><span class="badge">4</span>公布結果</h2>
+        <p class="meta" id="resultMeta">尚未開獎</p>
+      </div>
+      <div id="resultEmpty" class="empty-result">開獎後，得獎名單與開獎時間會顯示在這裡，方便截圖公告。</div>
+      <div id="resultPanel" hidden>
+        <div class="result-hero">
+          <p class="result-kicker" id="resultEvent"></p>
+          <h3>得獎名單</h3>
+          <p class="result-time" id="resultTime"></p>
+          <p class="result-fair">本結果以瀏覽器加密亂數公開抽出，電話已隱藏中間碼以保護隱私。</p>
+        </div>
+        <div id="resultGroups"></div>
+        <div class="row-actions">
+          <button type="button" class="btn btn-primary" id="btnExportCsv">下載 CSV</button>
+          <button type="button" class="btn btn-ghost" id="btnCopy">複製得獎名單</button>
+          <button type="button" class="btn btn-ghost" id="btnPrint">列印／存成 PDF</button>
+        </div>
+        <p class="help">複製內容適合公告（電話已隱藏中間碼）。下載的 CSV 含完整電話，請妥善保管、不要公開張貼。</p>
+        <p class="copy-status" id="copyStatus" role="status"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <p>鷹速國際・盧琴樹　雙11 公開抽獎頁</p>
+    <p>本頁為靜態頁面，不會蒐集或上傳參加者資料。請勿把真實顧客名單提交到程式碼庫。</p>
+  </footer>
+
+  <div class="overlay" id="drawOverlay" hidden>
+    <div class="overlay-card" role="dialog" aria-modal="true" aria-labelledby="overlayTitle">
+      <p class="overlay-kicker" id="overlayPrize">開獎中</p>
+      <h2 id="overlayTitle">正在抽出幸運得主</h2>
+      <div class="slot" aria-live="polite">
+        <p class="slot-name" id="slotName">—</p>
+        <p class="slot-phone" id="slotPhone">—</p>
+      </div>
+      <p class="overlay-sub" id="overlaySub">請稍候，亂數抽出中</p>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
