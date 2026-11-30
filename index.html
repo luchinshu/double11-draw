@@ -3,28 +3,29 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>盧琴樹 LUCHINSHU｜雙11 公開抽獎</title>
+  <title>抽獎小幫手｜盧琴樹雙11抽獎</title>
   <meta name="description" content="盧琴樹雙11公開抽獎：匯入名單、設定獎項與名額，以瀏覽器加密亂數公開抽出得獎者。名單僅在本機處理，不會上傳。">
   <meta name="theme-color" content="#1877F2">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231877F2'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-size='16' fill='%23ffffff' font-family='sans-serif' font-weight='700'%3E盧%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261130c">
+  <link rel="stylesheet" href="style.css?v=20261130d">
 </head>
 <body>
-  <div class="sample-banner" id="sampleBanner" role="status">目前為範例名單</div>
+  <div class="site-bar">抽獎小幫手</div>
 
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
         <span class="monogram" aria-hidden="true">盧</span>
         <div class="brand-text">
-          <p class="brand-name">盧琴樹 <span>LUCHINSHU</span></p>
-          <h1>雙11 公開抽獎</h1>
+          <p class="brand-kicker">盧琴樹 <span>LUCHINSHU</span></p>
+          <h1>盧琴樹 雙11 抽獎</h1>
+          <p class="brand-sub">公平亂數抽獎</p>
         </div>
       </div>
-      <p class="top-note">現場開獎與公告用・名單只在這台裝置處理，不會送到伺服器</p>
+      <p class="top-note">內部開獎與公告用・名單只在這台裝置處理，不會送到伺服器</p>
     </div>
   </header>
 
@@ -86,7 +87,10 @@
 
       <div class="list-summary" id="listSummary">
         <div>
-          <p class="list-count" id="listCount">尚未載入名單</p>
+          <p class="list-count-row">
+            <span class="list-count" id="listCount">尚未載入名單</span>
+            <span class="sample-badge" id="sampleBadge" hidden>目前為範例名單</span>
+          </p>
           <p class="list-privacy">預設只顯示人數。展開後也只會看到隱藏個資的姓名與電話。</p>
         </div>
         <button type="button" class="btn btn-ghost" id="btnToggleList" hidden>展開名單</button>
@@ -180,6 +184,6 @@
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-  <script src="app.js?v=20261130c"></script>
+  <script src="app.js?v=20261130d"></script>
 </body>
 </html>

@@ -369,8 +369,8 @@
       }
       el("listMeta").textContent = meta;
       el("listCount").textContent = meta;
-      var banner = el("sampleBanner");
-      if (banner) banner.hidden = !state.isSample;
+      var badge = el("sampleBadge");
+      if (badge) badge.hidden = !state.isSample;
       empty.hidden = shown.length > 0;
       toggle.hidden = shown.length === 0;
       toggle.textContent = state.listExpanded ? "收合名單" : "展開名單（已隱藏個資）";
