@@ -9,40 +9,42 @@
 
   var NAME_HEADERS = ["姓名", "名字", "名稱", "顧客", "name", "顧客姓名", "參加者"];
   var PHONE_HEADERS = ["電話", "手機", "行動電話", "聯絡電話", "phone", "mobile", "tel", "手機號碼"];
+  var INVOICE_HEADERS = ["發票號碼", "發票", "統一發票", "統一發票號碼", "invoice", "invoiceno", "invoicenumber", "invoiceid", "inv"];
+  var ORDER_HEADERS = ["訂單編號", "訂單號碼", "訂單", "官網訂單", "官網訂單編號", "order", "orderno", "ordernumber", "orderid", "order_id"];
 
   var SAMPLE_PEOPLE = [
-    { name: "範例－陳佳蓉", phone: "0912000101" },
-    { name: "範例－林志偉", phone: "0918000202" },
-    { name: "範例－黃詩涵", phone: "0921000303" },
-    { name: "範例－張家豪", phone: "0932000404" },
-    { name: "範例－吳宜庭", phone: "0958000505" },
-    { name: "範例－劉承恩", phone: "0963000606" },
-    { name: "範例－蔡佩珊", phone: "0972000707" },
-    { name: "範例－鄭文傑", phone: "0988000808" },
-    { name: "範例－周子安", phone: "0912000909" },
-    { name: "範例－許雅琪", phone: "0918001010" },
-    { name: "範例－楊宗翰", phone: "0921001111" },
-    { name: "範例－羅心怡", phone: "0932001212" },
-    { name: "範例－許志明", phone: "0958001313" },
-    { name: "範例－蘇筱婷", phone: "0963001414" },
-    { name: "範例－簡大為", phone: "0972001515" },
-    { name: "範例－葉佳玲", phone: "0988001616" },
-    { name: "範例－何俊廷", phone: "0912001717" },
-    { name: "範例－郭美惠", phone: "0918001818" },
-    { name: "範例－蕭立德", phone: "0921001919" },
-    { name: "範例－鄧于萱", phone: "0932002020" },
-    { name: "範例－潘建宏", phone: "0958002121" },
-    { name: "範例－賴欣蓉", phone: "0963002222" },
-    { name: "範例－方柏宇", phone: "0972002323" },
-    { name: "範例－江佩芬", phone: "0988002424" },
-    { name: "範例－鍾士傑", phone: "0912002525" },
-    { name: "範例－韓若琳", phone: "0918002626" },
-    { name: "範例－馮冠宇", phone: "0921002727" },
-    { name: "範例－朱庭萱", phone: "0932002828" },
-    { name: "範例－重複測試甲", phone: "0922000303" },
-    { name: "範例－重複測試甲", phone: "0922000303" },
-    { name: "範例－重複測試乙", phone: "0933000404" },
-    { name: "範例－重複測試乙", phone: "0933000404" }
+    { name: "範例－陳佳蓉", phone: "0912000101", invoice: "AD18325678", orderId: "" },
+    { name: "範例－林志偉", phone: "0918000202", invoice: "", orderId: "LU6112081001" },
+    { name: "範例－黃詩涵", phone: "0921000303", invoice: "BE29436789", orderId: "" },
+    { name: "範例－張家豪", phone: "0932000404", invoice: "", orderId: "LU6112082112" },
+    { name: "範例－吳宜庭", phone: "0958000505", invoice: "CF37547890", orderId: "" },
+    { name: "範例－劉承恩", phone: "0963000606", invoice: "", orderId: "LU6112083223" },
+    { name: "範例－蔡佩珊", phone: "0972000707", invoice: "DG45658901", orderId: "" },
+    { name: "範例－鄭文傑", phone: "0988000808", invoice: "", orderId: "LU6112084334" },
+    { name: "範例－周子安", phone: "0912000909", invoice: "EH53769012", orderId: "" },
+    { name: "範例－許雅琪", phone: "0918001010", invoice: "", orderId: "LU6112085445" },
+    { name: "範例－楊宗翰", phone: "0921001111", invoice: "FJ61870123", orderId: "" },
+    { name: "範例－羅心怡", phone: "0932001212", invoice: "", orderId: "LU6112086556" },
+    { name: "範例－許志明", phone: "0958001313", invoice: "GK79981234", orderId: "" },
+    { name: "範例－蘇筱婷", phone: "0963001414", invoice: "", orderId: "LU6112087667" },
+    { name: "範例－簡大為", phone: "0972001515", invoice: "HL87092345", orderId: "" },
+    { name: "範例－葉佳玲", phone: "0988001616", invoice: "", orderId: "LU6112088778" },
+    { name: "範例－何俊廷", phone: "0912001717", invoice: "JM95103456", orderId: "" },
+    { name: "範例－郭美惠", phone: "0918001818", invoice: "", orderId: "LU6112089889" },
+    { name: "範例－蕭立德", phone: "0921001919", invoice: "KN16214567", orderId: "" },
+    { name: "範例－鄧于萱", phone: "0932002020", invoice: "", orderId: "LU6112090990" },
+    { name: "範例－潘建宏", phone: "0958002121", invoice: "LP24325678", orderId: "" },
+    { name: "範例－賴欣蓉", phone: "0963002222", invoice: "", orderId: "LU6112091001" },
+    { name: "範例－方柏宇", phone: "0972002323", invoice: "MQ32436789", orderId: "" },
+    { name: "範例－江佩芬", phone: "0988002424", invoice: "", orderId: "LU6112092112" },
+    { name: "範例－鍾士傑", phone: "0912002525", invoice: "NR40547890", orderId: "" },
+    { name: "範例－韓若琳", phone: "0918002626", invoice: "", orderId: "LU6112093223" },
+    { name: "範例－馮冠宇", phone: "0921002727", invoice: "PS58658901", orderId: "" },
+    { name: "範例－朱庭萱", phone: "0932002828", invoice: "", orderId: "LU6112094334" },
+    { name: "範例－重複測試甲", phone: "0922000303", invoice: "QT66769012", orderId: "" },
+    { name: "範例－重複測試甲", phone: "0922000303", invoice: "QT66769012", orderId: "" },
+    { name: "範例－重複測試乙", phone: "0933000404", invoice: "", orderId: "LU6112095445" },
+    { name: "範例－重複測試乙", phone: "0933000404", invoice: "", orderId: "LU6112095445" }
   ];
 
   var DEFAULT_PRIZES = [
@@ -103,6 +105,80 @@
     return nameChars[0] + "***";
   }
 
+  function compactRef(raw) {
+    return String(raw == null ? "" : raw).trim().toUpperCase().replace(/[\s\-－—–_]/g, "");
+  }
+
+  function isInvoice(raw) {
+    return /^[A-Z]{2}\d{8}$/.test(compactRef(raw));
+  }
+
+  function isOrderId(raw) {
+    return /^[A-Z]{2,3}\d{9,11}$/.test(compactRef(raw));
+  }
+
+  function normalizeInvoice(raw) {
+    var s = compactRef(raw);
+    return isInvoice(s) ? s : "";
+  }
+
+  function normalizeOrderId(raw) {
+    var s = compactRef(raw);
+    return isOrderId(s) ? s : "";
+  }
+
+  function maskInvoice(raw) {
+    var s = compactRef(raw);
+    if (!s) return "";
+    if (s.length >= 6) return s.slice(0, 2) + "****" + s.slice(-4);
+    return "****";
+  }
+
+  function maskOrderId(raw) {
+    var s = compactRef(raw);
+    if (!s) return "";
+    if (s.length >= 8) return s.slice(0, 4) + "****" + s.slice(-4);
+    return "****";
+  }
+
+  function personRefs(person) {
+    if (!person) return [];
+    var invoiceRaw = String(person.invoice || "").trim();
+    var orderRaw = String(person.orderId || "").trim();
+    var invoice = normalizeInvoice(invoiceRaw) || normalizeInvoice(orderRaw);
+    var orderId = normalizeOrderId(orderRaw) || normalizeOrderId(invoiceRaw);
+    var refs = [];
+    if (invoice) {
+      refs.push({ kind: "invoice", label: "發票號碼", raw: invoice, masked: maskInvoice(invoice) });
+    } else if (invoiceRaw && !normalizeOrderId(invoiceRaw)) {
+      refs.push({ kind: "invoice", label: "發票號碼", raw: compactRef(invoiceRaw), masked: maskInvoice(invoiceRaw) });
+    }
+    if (orderId && orderId !== invoice) {
+      refs.push({ kind: "order", label: "訂單編號", raw: orderId, masked: maskOrderId(orderId) });
+    } else if (orderRaw && !normalizeInvoice(orderRaw) && !normalizeOrderId(orderRaw)) {
+      refs.push({ kind: "order", label: "訂單編號", raw: compactRef(orderRaw), masked: maskOrderId(orderRaw) });
+    }
+    return refs;
+  }
+
+  function formatRefs(refs, sep) {
+    return (refs || []).map(function (r) { return r.label + " " + r.masked; }).join(sep || "　");
+  }
+
+  function looksLikePhoneToken(raw) {
+    var d = normalizePhone(raw);
+    return isTwMobile(d) || /^0\d{8,9}$/.test(d) || /^\d{8,15}$/.test(d);
+  }
+
+  function clonePerson(person) {
+    return {
+      name: person.name,
+      phone: person.phone,
+      invoice: person.invoice || "",
+      orderId: person.orderId || ""
+    };
+  }
+
   function secureRandomInt(maxExclusive) {
     if (maxExclusive <= 0) throw new Error("maxExclusive must be > 0");
     if (maxExclusive === 1) return 0;
@@ -153,10 +229,20 @@
   }
 
   function findColumn(headers, aliases) {
-    for (var i = 0; i < headers.length; i++) {
-      var h = headerKey(headers[i]);
-      for (var j = 0; j < aliases.length; j++) {
+    var i, j, h, alias;
+    for (i = 0; i < headers.length; i++) {
+      h = headerKey(headers[i]);
+      for (j = 0; j < aliases.length; j++) {
         if (h === headerKey(aliases[j])) return i;
+      }
+    }
+    for (i = 0; i < headers.length; i++) {
+      h = headerKey(headers[i]);
+      if (!h) continue;
+      for (j = 0; j < aliases.length; j++) {
+        alias = headerKey(aliases[j]);
+        if (alias.length < 2) continue;
+        if (h.indexOf(alias) !== -1 || (h.length >= 2 && alias.indexOf(h) !== -1)) return i;
       }
     }
     return -1;
@@ -164,9 +250,23 @@
 
   function looksLikeHeader(row) {
     if (!row || !row.length) return false;
-    var nameIdx = findColumn(row, NAME_HEADERS);
-    var phoneIdx = findColumn(row, PHONE_HEADERS);
-    return nameIdx !== -1 || phoneIdx !== -1;
+    return findColumn(row, NAME_HEADERS) !== -1 ||
+      findColumn(row, PHONE_HEADERS) !== -1 ||
+      findColumn(row, INVOICE_HEADERS) !== -1 ||
+      findColumn(row, ORDER_HEADERS) !== -1;
+  }
+
+  function cellText(row, idx) {
+    if (idx < 0 || !row || row[idx] == null) return "";
+    return String(row[idx]).trim();
+  }
+
+  function pickFormattedRef(row, used, kindFn) {
+    for (var i = 0; i < row.length; i++) {
+      if (used[i]) continue;
+      if (kindFn(row[i])) return i;
+    }
+    return -1;
   }
 
   function rowsToPeople(rows) {
@@ -174,22 +274,53 @@
     var start = 0;
     var nameIdx = 0;
     var phoneIdx = 1;
+    var invoiceIdx = -1;
+    var orderIdx = -1;
     if (looksLikeHeader(rows[0])) {
       var headers = rows[0];
       var ni = findColumn(headers, NAME_HEADERS);
       var pi = findColumn(headers, PHONE_HEADERS);
       nameIdx = ni === -1 ? 0 : ni;
       phoneIdx = pi === -1 ? (nameIdx === 0 ? 1 : 0) : pi;
+      invoiceIdx = findColumn(headers, INVOICE_HEADERS);
+      orderIdx = findColumn(headers, ORDER_HEADERS);
       start = 1;
     }
     var people = [];
     for (var r = start; r < rows.length; r++) {
       var row = rows[r] || [];
-      var name = String(row[nameIdx] == null ? "" : row[nameIdx]).trim();
-      var phone = String(row[phoneIdx] == null ? "" : row[phoneIdx]).trim();
-      if (!name && !phone) continue;
+      var name = cellText(row, nameIdx);
+      var phone = cellText(row, phoneIdx);
+      var invoice = cellText(row, invoiceIdx);
+      var orderId = cellText(row, orderIdx);
+      var used = {};
+      used[nameIdx] = true;
+      used[phoneIdx] = true;
+      if (invoiceIdx !== -1) used[invoiceIdx] = true;
+      if (orderIdx !== -1) used[orderIdx] = true;
+      if (!normalizeInvoice(invoice) && !isInvoice(invoice)) {
+        var autoInv = pickFormattedRef(row, used, isInvoice);
+        if (autoInv !== -1) {
+          invoice = cellText(row, autoInv);
+          used[autoInv] = true;
+        }
+      }
+      if (!normalizeOrderId(orderId) && !isOrderId(orderId)) {
+        var autoOrd = pickFormattedRef(row, used, isOrderId);
+        if (autoOrd !== -1) {
+          orderId = cellText(row, autoOrd);
+          used[autoOrd] = true;
+        }
+      }
+      if (!name && !phone && !invoice && !orderId) continue;
       if (!name) name = "（未填姓名）";
-      people.push({ name: name, phone: phone, sourceIndex: people.length });
+      people.push({
+        name: name,
+        phone: phone,
+        invoice: normalizeInvoice(invoice) || invoice,
+        orderId: normalizeOrderId(orderId) || orderId,
+        sourceIndex: people.length
+      });
     }
     return people;
   }
@@ -199,6 +330,14 @@
     if (line.indexOf(",") !== -1) return line.split(",").map(function (s) { return s.trim(); });
     if (line.indexOf("，") !== -1) return line.split("，").map(function (s) { return s.trim(); });
     if (line.indexOf(";") !== -1) return line.split(";").map(function (s) { return s.trim(); });
+    var tokens = line.trim().split(/[\s　]+/);
+    if (tokens.length >= 3) {
+      var last = tokens[tokens.length - 1];
+      var mid = tokens[tokens.length - 2];
+      if ((isInvoice(last) || isOrderId(last)) && looksLikePhoneToken(mid)) {
+        return [tokens.slice(0, -2).join(" "), mid, last];
+      }
+    }
     var m = line.match(/^(.*?)[\s　]+(\+?\d[\d\-+\s]{6,})$/);
     if (m) return [m[1].trim(), m[2].trim()];
     return [line.trim()];
@@ -270,7 +409,9 @@
           prizeName: prize.name,
           place: n + 1,
           name: pool[cursor].name,
-          phone: pool[cursor].phone
+          phone: pool[cursor].phone,
+          invoice: pool[cursor].invoice || "",
+          orderId: pool[cursor].orderId || ""
         });
         cursor += 1;
       }
@@ -292,10 +433,14 @@
   }
 
   function resultsToCsv(eventName, drawnAt, groups) {
-    var lines = ["活動名稱,開獎時間,獎項,名次,姓名,電話"];
+    var lines = ["活動名稱,開獎時間,獎項,名次,姓名,電話,發票號碼,訂單編號"];
     groups.forEach(function (g) {
       g.winners.forEach(function (w) {
-        lines.push([eventName, drawnAt, w.prizeName, w.place, w.name, w.phone].map(csvEscape).join(","));
+        var invoice = normalizeInvoice(w.invoice) || (w.invoice || "");
+        var orderId = normalizeOrderId(w.orderId) || (w.orderId || "");
+        if (!invoice && normalizeInvoice(w.orderId)) invoice = normalizeInvoice(w.orderId);
+        if (!orderId && normalizeOrderId(w.invoice)) orderId = normalizeOrderId(w.invoice);
+        lines.push([eventName, drawnAt, w.prizeName, w.place, w.name, w.phone, invoice, orderId].map(csvEscape).join(","));
       });
     });
     return "\uFEFF" + lines.join("\r\n") + "\r\n";
@@ -306,11 +451,12 @@
     groups.forEach(function (g) {
       lines.push("【" + g.prizeName + "】共 " + g.winners.length + " 名");
       g.winners.forEach(function (w) {
-        lines.push(w.place + ". " + maskName(w.name) + "　" + maskPhone(w.phone));
+        var refText = formatRefs(personRefs(w));
+        lines.push(w.place + ". " + maskName(w.name) + "　" + maskPhone(w.phone) + (refText ? "　" + refText : ""));
       });
       lines.push("");
     });
-    lines.push("姓名與電話皆已隱藏個資。本結果以瀏覽器加密亂數公開抽出。");
+    lines.push("姓名、電話、發票號碼與訂單編號皆已隱藏個資。本結果以瀏覽器加密亂數公開抽出。");
     return lines.join("\n");
   }
 
@@ -383,10 +529,12 @@
           var sampleTag = state.isSample || String(person.name).indexOf("範例") === 0
             ? '<span class="tag">範例</span>'
             : "";
+          var refText = formatRefs(personRefs(person)) || "—";
           tr.innerHTML =
             '<td class="col-idx">' + (i + 1) + "</td>" +
             "<td>" + escapeHtml(maskName(person.name)) + sampleTag + "</td>" +
-            '<td class="phone">' + escapeHtml(maskPhone(person.phone)) + "</td>";
+            '<td class="phone">' + escapeHtml(maskPhone(person.phone)) + "</td>" +
+            '<td class="ref">' + escapeHtml(refText) + "</td>";
           body.appendChild(tr);
         });
       } else {
@@ -509,10 +657,12 @@
           var li = doc.createElement("li");
           li.className = "winner";
           li.style.animationDelay = (gi * 0.12 + wi * 0.05) + "s";
+          var refText = formatRefs(personRefs(w));
           li.innerHTML =
             '<span class="place">' + w.place + "</span>" +
             '<div><div class="name">' + escapeHtml(maskName(w.name)) + '</div><div class="sub">得獎者</div></div>' +
-            '<div class="phone">' + escapeHtml(maskPhone(w.phone)) + "</div>";
+            '<div class="winner-meta"><div class="phone">' + escapeHtml(maskPhone(w.phone)) + "</div>" +
+            (refText ? '<div class="ref">' + escapeHtml(refText) + "</div>" : "") + "</div>";
           ul.appendChild(li);
         });
         block.appendChild(heading);
@@ -542,7 +692,7 @@
         status.textContent = "已載入範例名單 " + SAMPLE_PEOPLE.length + " 筆，畫面只顯示隱藏個資的預覽。";
         status.style.color = "";
       }
-      setPeople(SAMPLE_PEOPLE.map(function (p) { return { name: p.name, phone: p.phone }; }), true);
+      setPeople(SAMPLE_PEOPLE.map(clonePerson), true);
     }
 
     el("btnLoadSample").addEventListener("click", loadSample);
@@ -649,13 +799,24 @@
       return new Promise(function (resolve) { setTimeout(resolve, ms); });
     }
 
+    function fillSlot(person, multi) {
+      if (multi) {
+        el("slotName").textContent = multi.name;
+        el("slotPhone").textContent = multi.phone || "—";
+        if (el("slotRef")) el("slotRef").textContent = multi.ref || "";
+        return;
+      }
+      el("slotName").textContent = maskName(person.name);
+      el("slotPhone").textContent = maskPhone(person.phone);
+      if (el("slotRef")) el("slotRef").textContent = formatRefs(personRefs(person));
+    }
+
     function runSlot(pool, duration) {
       return new Promise(function (resolve) {
         var start = Date.now();
         var timer = setInterval(function () {
           var person = pool[secureRandomInt(pool.length)];
-          el("slotName").textContent = maskName(person.name);
-          el("slotPhone").textContent = maskPhone(person.phone);
+          fillSlot(person, null);
           if (Date.now() - start >= duration) {
             clearInterval(timer);
             resolve();
@@ -675,8 +836,11 @@
         el("overlaySub").textContent = "請稍候，加密亂數抽出中";
         await runSlot(pool, i === 0 ? 1700 : 900);
         var first = group.winners[0];
-        el("slotName").textContent = group.winners.length === 1 ? maskName(first.name) : "抽出 " + group.winners.length + " 名";
-        el("slotPhone").textContent = group.winners.length === 1 ? maskPhone(first.phone) : group.prizeName;
+        if (group.winners.length === 1) {
+          fillSlot(first, null);
+        } else {
+          fillSlot(null, { name: "抽出 " + group.winners.length + " 名", phone: group.prizeName, ref: "" });
+        }
         el("overlaySub").textContent = "已完成「" + group.prizeName + "」";
         await sleep(700);
       }
@@ -728,7 +892,7 @@
 
     el("btnExportCsv").addEventListener("click", function () {
       if (!state.result) return;
-      var ok = window.confirm("下載的 CSV 含完整姓名與電話等個人資料，請妥善保管，不要公開張貼或轉寄給無關的人。確定要下載嗎？");
+      var ok = window.confirm("下載的 CSV 含完整姓名、電話、發票號碼或訂單編號等個人資料，請妥善保管，不要公開張貼或轉寄給無關的人。確定要下載嗎？");
       if (!ok) return;
       var csv = resultsToCsv(state.result.eventName, state.result.drawnAt, state.result.result.groups);
       var blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
@@ -743,7 +907,7 @@
       if (!state.result) return;
       var text = resultsToCopyText(state.result.eventName, state.result.drawnAt, state.result.result.groups);
       function done(ok) {
-        el("copyStatus").textContent = ok ? "已複製得獎名單（姓名與電話皆已隱藏個資，適合公告）。" : "複製失敗，請改用下載 CSV。";
+        el("copyStatus").textContent = ok ? "已複製得獎名單（姓名、電話、發票號碼與訂單編號皆已隱藏個資，適合公告）。" : "複製失敗，請改用下載 CSV。";
       }
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(function () { done(true); }).catch(function () { done(false); });
@@ -767,6 +931,14 @@
     isTwMobile: isTwMobile,
     maskPhone: maskPhone,
     maskName: maskName,
+    isInvoice: isInvoice,
+    isOrderId: isOrderId,
+    normalizeInvoice: normalizeInvoice,
+    normalizeOrderId: normalizeOrderId,
+    maskInvoice: maskInvoice,
+    maskOrderId: maskOrderId,
+    personRefs: personRefs,
+    formatRefs: formatRefs,
     secureRandomInt: secureRandomInt,
     shuffle: shuffle,
     formatTaipei: formatTaipei,

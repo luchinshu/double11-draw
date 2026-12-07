@@ -421,7 +421,14 @@ textarea:focus, input:focus {
   z-index: 1;
 }
 .col-idx { width: 54px; color: var(--muted); }
-.phone { font-variant-numeric: tabular-nums; letter-spacing: 0.04em; }
+.phone, .ref, .slot-ref { font-variant-numeric: tabular-nums; letter-spacing: 0.04em; }
+.ref {
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.winner-meta { text-align: right; }
+.winner-meta .ref { margin-top: 2px; }
 .tag {
   display: inline-block;
   margin-left: 6px;
@@ -617,6 +624,15 @@ textarea:focus, input:focus {
   color: rgba(255, 255, 255, 0.92);
   font-variant-numeric: tabular-nums;
 }
+.slot-ref {
+  margin: 6px 0 0;
+  font-size: 0.98rem;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 600;
+  min-height: 1.2em;
+}
+.slot-ref:empty { display: none; }
 .overlay-sub { margin: 14px 0 0; color: var(--muted); }
 
 @keyframes shine {
@@ -640,7 +656,7 @@ textarea:focus, input:focus {
   .prize-row .idx { grid-column: 1 / -1; }
   .card-head { flex-direction: column; align-items: flex-start; }
   .winner { grid-template-columns: 36px 1fr; }
-  .winner .phone { grid-column: 2; }
+  .winner .phone, .winner-meta { grid-column: 2; text-align: left; }
   .slot-name { font-size: 1.55rem; }
 }
 
